@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SecureVault</title>
+<meta name="theme-color" content="#0c1320">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SecureVault">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#0c1320;--bg2:#111a2a;--card:#16202f;--bd:#25324a;--tx:#e8eef7;--mu:#8b9bb4;--ac:#34d399;--ac2:#0d3a2e;--dn:#f87171;--wn:#fbbf24;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme=light]{--bg:#f3f6fa;--bg2:#fff;--card:#fff;--bd:#dce3ed;--tx:#0f1a2b;--mu:#586a82;--ac:#047857;--ac2:#d5f5e8;--dn:#dc2626;--wn:#b45309;color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--tx);font:15px/1.5 Inter,Geist,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+#app{height:100%;transition:opacity .3s,transform .3s}
+.locking #app{opacity:0;transform:scale(.97)}
+.fi,.pg,.it{animation:fi .35s ease both}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}}
+@keyframes fo{from{opacity:0}}
+@keyframes up{from{opacity:0;transform:translateY(24px) scale(.98)}}
+@keyframes dn{to{opacity:0;transform:translateY(24px) scale(.98)}}
+@keyframes ch{from{opacity:0;filter:blur(6px);transform:translateY(8px)}}
+@keyframes shk{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+@keyframes pl{50%{transform:scale(1.07)}}
+.shake{animation:shk .4s}
+.pulse{animation:pl 2.4s ease-in-out infinite}
+.ctr{min-height:100%;display:grid;place-items:center;padding:24px}
+.box{width:min(420px,100%);display:grid;gap:14px;text-align:center;justify-items:stretch}
+.box svg.lg{justify-self:center}
+h1{font-size:26px;letter-spacing:-.02em}h2{font-size:20px;letter-spacing:-.01em}h3{font-size:15px;margin-bottom:4px}
+.mu,small{color:var(--mu)}small{font-size:12.5px}
+.er{color:var(--dn);min-height:0;font-size:13px}
+.btn,.bt2{border:1px solid transparent;border-radius:12px;padding:11px 16px;min-height:44px;cursor:pointer;display:inline-flex;gap:8px;align-items:center;justify-content:center;transition:transform .12s,background .2s,opacity .2s;font-weight:600}
+.btn{background:var(--ac);color:#04231a}.bt2{background:var(--card);border-color:var(--bd)}
+.btn:hover,.bt2:hover{opacity:.9}.btn:active,.bt2:active,.ib:active{transform:scale(.95)}
+.btn:disabled{opacity:.45;cursor:default}
+.lg{width:100%}.lnk{background:none;border:0;color:var(--mu);cursor:pointer;padding:8px;text-decoration:underline}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+input:not([type=checkbox]),select,textarea{width:100%;background:var(--bg2);border:1px solid var(--bd);border-radius:12px;padding:11px 13px;min-height:44px;transition:border-color .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--ac);outline:0}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--ac)}
+input[type=range]{padding:0;min-height:28px;accent-color:var(--ac)}
+.pw{position:relative}.pw input{padding-right:46px}
+.ib{position:absolute;right:4px;top:50%;margin-top:-18px;width:36px;height:36px;border:0;background:none;border-radius:10px;color:var(--mu);cursor:pointer;display:grid;place-items:center;transition:transform .12s,color .2s}
+.f .ib,.hd .ib{position:static;margin:0;background:var(--bg2);border:1px solid var(--bd)}
+.ib.ok{color:var(--ac)}
+.meter{height:6px;background:var(--bd);border-radius:9px;overflow:hidden}
+.meter i{display:block;height:100%;transform-origin:left;transform:scaleX(0);transition:transform .5s cubic-bezier(.2,.8,.2,1),background .3s}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px}
+.shell{height:100%;display:flex;flex-direction:column-reverse}
+.nav{display:flex;justify-content:space-around;background:var(--bg2);border-top:1px solid var(--bd);padding:6px}
+.brand{display:none}
+.nb{display:grid;justify-items:center;gap:2px;font-size:11px;color:var(--mu);padding:7px 8px;min-height:50px;min-width:54px;border-radius:12px;background:none;border:0;cursor:pointer;transition:background .2s,color .2s}
+.nb.on{color:var(--ac);background:var(--ac2)}
+main{flex:1;overflow:auto;padding:20px 16px}
+.wrap{max-width:760px;margin:auto;display:grid;gap:16px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sr{position:relative}.sr svg{position:absolute;left:13px;top:13px;color:var(--mu)}.sr input{padding-left:40px}
+.hid{display:none}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stats .c{display:grid}.stats b{font-size:26px}.stats b.wn{color:var(--wn)}.stats span{color:var(--mu);font-size:13px}
+.it{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;margin-bottom:8px;cursor:pointer;transition:border-color .2s,transform .15s}
+.it:hover{border-color:var(--ac)}.it:active{transform:scale(.99)}
+.av{width:38px;height:38px;border-radius:11px;background:var(--ac2);color:var(--ac);display:grid;place-items:center;font-style:normal;font-weight:700;flex:none}
+.gr{flex:1;min-width:0;display:grid}.gr b,.gr small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tg{font-style:normal;font-size:12px;color:var(--mu);border:1px solid var(--bd);border-radius:20px;padding:1px 9px}
+.fl{text-decoration:none;font-size:12px;font-weight:600}.fl.wn{color:var(--wn)}.fl.dn{color:var(--dn)}
+.emp{text-align:center;color:var(--mu);padding:28px 0}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+.chip{border:1px solid var(--bd);background:var(--card);border-radius:20px;padding:6px 14px;cursor:pointer;white-space:nowrap;min-height:36px}.chip.on{background:var(--ac2);border-color:var(--ac);color:var(--ac)}
+#out{font:600 clamp(20px,5.5vw,30px)/1.5 ui-monospace,"SF Mono",Menlo,Consolas,monospace;word-break:break-all;min-height:92px;display:flex;flex-wrap:wrap;align-content:center;padding:20px;text-align:center;justify-content:center}
+.ch{display:inline-block;animation:ch .45s ease both}.ch.dg{color:var(--ac)}.ch.sy{color:var(--wn)}
+.rw{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--bd);cursor:default}
+.rw:last-child{border:0}
+.rw2{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:6px}.rw2>*{flex:1}
+.rw select{width:auto}
+.gc{display:grid;grid-template-columns:1fr 1fr;gap:2px 20px}
+.ov{position:fixed;inset:0;display:none;z-index:20;align-items:flex-end;justify-content:center}
+.ov.on,.ov.out{display:flex}
+.bk{position:absolute;inset:0;background:#0008;animation:fo .2s}.out .bk{animation:fo .18s reverse forwards}
+.sh{position:relative;background:var(--card);border:1px solid var(--bd);border-radius:20px 20px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom,0px));width:min(520px,100%);max-height:92%;overflow:auto;display:grid;gap:12px;animation:up .25s ease}
+.out .sh{animation:dn .18s ease forwards}
+#m2{z-index:30}
+.fm{display:grid;gap:10px}
+.f{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center}
+.f small{grid-column:1/-1}.f code{word-break:break-all;font-family:ui-monospace,Menlo,Consolas,monospace}
+.rk{display:block;background:var(--bg2);border:1px dashed var(--ac);border-radius:12px;padding:14px;text-align:center;font:600 17px ui-monospace,Menlo,Consolas,monospace;word-break:break-all}
+pre{white-space:pre-wrap;word-break:break-word;font:inherit}
+textarea{resize:vertical}
+#toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translate(-50%,10px);background:var(--tx);color:var(--bg);padding:9px 16px;border-radius:20px;opacity:0;pointer-events:none;transition:.25s;z-index:40;font-size:14px}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(min-width:800px){
+.shell{flex-direction:row}
+.nav{flex-direction:column;justify-content:flex-start;gap:6px;width:92px;border-top:0;border-right:1px solid var(--bd);padding:16px 8px}
+.brand{display:block;text-align:center;margin-bottom:14px;color:var(--ac)}
+.lk{margin-top:auto}
+main{padding:36px}
+.ov{align-items:center}.sh{border-radius:20px}
+#toast{bottom:28px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;transition-duration:.01ms!important}}
+</style></head><body>
+<div id="app"></div><div id="m1" class="ov"></div><div id="m2" class="ov"></div><div id="toast" role="status"></div>
+<input type="file" id="imp" accept=".json,application/json" hidden>
+<script>
+"use strict";
+const $=s=>document.querySelector(s),enc=new TextEncoder(),dec=new TextDecoder();
+const b64=u=>btoa(String.fromCharCode(...new Uint8Array(u))),ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const rnd=n=>crypto.getRandomValues(new Uint8Array(n));
+const ri=n=>{const lim=Math.floor(2**32/n)*n;let x;do{x=crypto.getRandomValues(new Uint32Array(1))[0]}while(x>=lim);return x%n};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* ---------- IndexedDB (hanya ciphertext + metadata) ---------- */
+const db=new Promise((ok,no)=>{const r=indexedDB.open('securevault',1);r.onupgradeneeded=()=>{r.result.createObjectStore('meta');r.result.createObjectStore('items',{keyPath:'id'})};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const tx=async(st,m,f)=>{const d=await db;return new Promise((ok,no)=>{const t=d.transaction(st,m),r=f(t.objectStore(st));t.oncomplete=()=>ok(r&&r.result);t.onerror=()=>no(t.error)})};
+const mget=k=>tx('meta','readonly',s=>s.get(k)),mset=(k,v)=>tx('meta','readwrite',s=>s.put(v,k)),iall=()=>tx('items','readonly',s=>s.getAll()),iput=o=>tx('items','readwrite',s=>s.put(o)),idel=id=>tx('items','readwrite',s=>s.delete(id));
+const wipeDB=async()=>{await tx('items','readwrite',s=>s.clear());await tx('meta','readwrite',s=>s.clear())};
+/* ---------- Kripto: PBKDF2-SHA256 -> KEK, DEK acak AES-256-GCM dibungkus ---------- */
+const kdf=async(secret,salt,iter)=>{const m=await crypto.subtle.importKey('raw',enc.encode(secret),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt,iterations:iter},m,{name:'AES-GCM',length:256},false,['wrapKey','unwrapKey'])};
+const wrap=async(dek,kek)=>{const iv=rnd(12);return{iv:b64(iv),ct:b64(await crypto.subtle.wrapKey('raw',dek,kek,{name:'AES-GCM',iv}))}};
+const unwrap=(w,kek)=>crypto.subtle.unwrapKey('raw',ub(w.ct),kek,{name:'AES-GCM',iv:ub(w.iv)},'AES-GCM',true,['encrypt','decrypt']);
+const seal=async o=>{const iv=rnd(12);return{id:o.id,iv:b64(iv),ct:b64(await crypto.subtle.encrypt({name:'AES-GCM',iv},S.dek,enc.encode(JSON.stringify(o))))}};
+const unseal=async r=>JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:ub(r.iv)},S.dek,ub(r.ct))));
+const calib=async()=>{const t=performance.now();await kdf('x',rnd(16),1e5);const dt=Math.max(1,performance.now()-t);return Math.min(2e6,Math.max(6e5,Math.round(1e5*700/dt/1e4)*1e4))};
+const A32='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const fmtKey=u=>{let b='',o='';for(const x of u)b+=x.toString(2).padStart(8,'0');for(let i=0;i<160;i+=5)o+=A32[parseInt(b.slice(i,i+5),2)];return o.match(/.{4}/g).join('-')};
+const nk=k=>(k.toUpperCase().replace(/[^A-Z0-9]/g,'').match(/.{1,4}/g)||[]).join('-');
+/* ---------- State & prefs (localStorage hanya untuk preferensi UI) ---------- */
+const P=Object.assign({al:5,bg:1,theme:'dark'},(()=>{try{return JSON.parse(localStorage.getItem('sv'))||{}}catch{return{}}})());
+const sp=()=>{try{localStorage.setItem('sv',JSON.stringify(P))}catch{}};
+document.documentElement.dataset.theme=P.theme;
+const S={stage:'boot',view:'dash',items:[],q:'',cat:'',gp:'',dek:null,meta:null,authAt:0,busy:0,g:{len:20,l:1,u:1,d:1,s:1,amb:0,easy:0,pass:0,words:8}};
+const CATS=['Umum','Sosial','Keuangan','Pekerjaan','Belanja','Hiburan'];
+const WORDS=[...new Set('acorn amber anchor apple arrow aspen atlas bacon badge basil beach berry birch blaze bloom bonus brave bridge brook cabin cactus camel candle canyon cedar chalk cherry cliff cloud clover cobalt comet coral cotton crane crisp daisy delta denim dune eagle ember fable falcon fern fjord flint forest frost garden ginger glacier grain grove harbor hazel heron honey igloo iris island jade jungle kayak kernel lagoon lemon lilac lotus maple marble meadow mint mango nectar noble oasis olive onyx orbit otter pearl pebble pepper pine plum prism quartz quill raven reef ridge river robin saffron sage sandy shore silver sketch slate spruce stone sunny tiger timber topaz tulip valley velvet violet walnut willow winter yarn zephyr zinc'.split(' '))];
+/* ---------- Generator (crypto.getRandomValues + rejection sampling) ---------- */
+const CH={l:'abcdefghijklmnopqrstuvwxyz',u:'ABCDEFGHIJKLMNOPQRSTUVWXYZ',d:'0123456789',s:'!@#$%^&*()-_=+[]{};:,.?'};
+function gen(o){
+ if(o.pass){const w=Array.from({length:o.words},()=>WORDS[ri(WORDS.length)]);return{pw:w.join('-'),bits:o.words*Math.log2(WORDS.length)}}
+ let sets=['l','u','d','s'].filter(k=>o[k]).map(k=>{let c=CH[k];if(k==='s'&&o.easy)c='!@#$%&*?';if(o.amb)c=c.replace(/[Il1O0o]/g,'');return c});
+ if(!sets.length)sets=[CH.l];
+ const all=sets.join(''),n=Math.max(o.len,sets.length),a=sets.map(s=>s[ri(s.length)]);
+ while(a.length<n)a.push(all[ri(all.length)]);
+ for(let i=a.length-1;i>0;i--){const j=ri(i+1);[a[i],a[j]]=[a[j],a[i]]}
+ return{pw:a.join(''),bits:n*Math.log2(all.length)}}
+const estBits=p=>{let n=0;/[a-z]/.test(p)&&(n+=26);/[A-Z]/.test(p)&&(n+=26);/\d/.test(p)&&(n+=10);/[^a-zA-Z0-9]/.test(p)&&(n+=30);return n?p.length*Math.log2(n):0};
+const lvl=b=>b<40?['Lemah','var(--dn)',.2]:b<60?['Sedang','var(--wn)',.5]:b<80?['Kuat','var(--ac)',.8]:['Sangat kuat','var(--ac)',1];
+function meter(id,bits){const[l,c,s]=lvl(bits),b=$('#'+id+'b'),t=$('#'+id+'t');if(!b)return;b.style.transform=`scaleX(${bits?s:0})`;b.style.background=c;t.textContent=bits?`${l} · estimasi ${Math.round(bits)} bit`:''}
+/* ---------- UI helpers ---------- */
+const I={eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>',check:'<path d="M5 12l5 5L20 7"/>',lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',plus:'<path d="M12 5v14M5 12h14"/>',home:'<path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/>',refresh:'<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>',vault:'<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="12" cy="12" r="3"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/>',fp:'<path d="M12 11v3a5 5 0 0 1-1 3M8 12a4 4 0 0 1 8 0v2M5 12a7 7 0 0 1 14 0v1M9 20c1-2 1.5-4 1.5-6"/>'};
+const ic=(n,s=18)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
+const logo=(s,c='')=>`<svg class="lg ${c}" width="${s}" height="${s}" viewBox="0 0 48 48" fill="none" stroke="var(--ac)" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><path d="M24 4l16 6v12c0 10-7 18-16 22C15 40 8 32 8 22V10z"/><rect x="17" y="21" width="14" height="10" rx="2"/><path d="M20 21v-3a4 4 0 0 1 8 0v3"/></svg>`;
+const pwf=(id,ph,i='',en='')=>`<div class="pw"><input id="${id}" type="password" placeholder="${ph}" autocomplete="off" spellcheck="false" ${i?`data-i="${i}"`:''} ${en?`data-en="${en}"`:''}><button type="button" class="ib" data-a="eye" aria-label="Tampilkan password">${ic('eye')}</button></div>`;
+const lay=(e,x)=>({o(h,nd){e.innerHTML=`<div class="bk" ${nd?'':`data-a="${x}"`}></div><div class="sh" role="dialog" aria-modal="true">${h}</div>`;e.className='ov on'},c(){e.className='ov out';setTimeout(()=>{if(e.className==='ov out'){e.className='ov';e.innerHTML=''}},190)}});
+const M=lay($('#m1'),'x'),D=lay($('#m2'),'xd');
+let RES=null;
+const toast=m=>{const t=$('#toast');t.textContent=m;t.className='on';clearTimeout(t._);t._=setTimeout(()=>t.className='',2200)};
+const err=(m,id='er')=>{const e=$('#'+id);if(!e)return;e.textContent=m;const b=e.closest('.box,.sh');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')};
+const ask=(t,x,ok='Hapus')=>new Promise(r=>{RES=r;D.o(`<h2>${t}</h2><p class="mu">${x}</p><div class="rw2"><button class="bt2" data-a="r0">Batal</button><button class="btn" data-a="r1">${ok}</button></div>`)});
+const need=()=>new Promise(r=>{if(Date.now()-S.authAt<3e5)return r(true);RES=r;D.o(`<h2>Konfirmasi master password</h2><p class="mu">Sesi autentikasi sudah kedaluwarsa.</p>${pwf('rp','Master password','','ra')}<p id="er3" class="er"></p><div class="rw2"><button class="bt2" data-a="r0">Batal</button><button class="btn" data-a="ra">Konfirmasi</button></div>`);setTimeout(()=>$('#rp')?.focus(),50)});
+async function copy(t,b){try{await navigator.clipboard.writeText(t)}catch{return toast('Gagal menyalin')}const o=b.innerHTML;b.innerHTML=ic('check');b.classList.add('ok');setTimeout(()=>{b.innerHTML=o;b.classList.remove('ok')},1500);clearTimeout(copy.t);copy.t=setTimeout(()=>navigator.clipboard.writeText(' ').catch(()=>{}),3e4)}
+/* ---------- Vault ops ---------- */
+async function loadItems(){S.items=await Promise.all((await iall()).map(unseal))}
+async function create(pw){const iter=await calib(),salt=rnd(16),rs=rnd(16),rk=fmtKey(rnd(20)),dek=await crypto.subtle.generateKey({name:'AES-GCM',length:256},true,['encrypt','decrypt']);
+ const meta={v:1,iter,riter:iter,salt:b64(salt),wm:await wrap(dek,await kdf(pw,salt,iter)),rsalt:b64(rs),wr:await wrap(dek,await kdf(rk,rs,iter))};
+ await mset('meta',meta);S.meta=meta;S.dek=dek;S.items=[];return rk}
+function lock(){if(!S.dek)return;document.body.classList.add('locking');S.dek=null;S.items=[];S.gp='';S.q='';RES&&RES(false);RES=null;for(const e of[$('#m1'),$('#m2')]){e.innerHTML='';e.className='ov'}setTimeout(()=>{document.body.classList.remove('locking');S.stage='lock';R()},300)}
+const dups=()=>{const m={};S.items.forEach(i=>m[i.pw]=(m[i.pw]||0)+1);return new Set(Object.keys(m).filter(k=>m[k]>1))};
+const find=id=>S.items.find(i=>i.id===id);
+const flt=()=>S.items.filter(i=>(!S.cat||i.cat===S.cat)&&(!S.q||(i.name+' '+i.user).toLowerCase().includes(S.q.toLowerCase()))).sort((a,b)=>a.name.localeCompare(b.name));
+const list=a=>{const DU=dups();return a.length?a.map(i=>`<button class="it" data-a="det" data-id="${i.id}"><i class="av">${esc([...i.name][0]||'?')}</i><span class="gr"><b>${esc(i.name)}</b><small>${esc(i.user)}</small></span><em class="tg">${esc(i.cat)}</em>${estBits(i.pw)<50?'<u class="fl wn">Lemah</u>':''}${DU.has(i.pw)?'<u class="fl dn">Duplikat</u>':''}</button>`).join(''):'<div class="emp">Belum ada akun di sini. Tambahkan yang pertama.</div>'};
+/* ---------- WebAuthn PRF: biometrik membuka KEK pembungkus DEK ---------- */
+async function prf(id,salt){const a=await navigator.credentials.get({publicKey:{challenge:rnd(32),allowCredentials:[{type:'public-key',id}],userVerification:'required',extensions:{prf:{eval:{first:salt}}}}});const r=a.getClientExtensionResults().prf?.results?.first;if(!r)throw Error('prf');return crypto.subtle.importKey('raw',r,'AES-GCM',false,['wrapKey','unwrapKey'])}
+async function bioEnable(){if(!window.PublicKeyCredential)throw Error('nowa');const c=await navigator.credentials.create({publicKey:{rp:{name:'SecureVault'},user:{id:rnd(16),name:'vault',displayName:'SecureVault'},challenge:rnd(32),pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'discouraged'},extensions:{prf:{}}}});
+ const id=new Uint8Array(c.rawId),ps=rnd(32),k=await prf(id,ps);S.meta.bio={id:b64(id),salt:b64(ps),w:await wrap(S.dek,k)};await mset('meta',S.meta)}
+/* ---------- Templates ---------- */
+const T={},V={};
+T.welcome=()=>`<div class="ctr fi"><div class="box">${logo(64,'pulse')}<h1>SecureVault</h1><p class="mu">Generator dan penyimpan password pribadi. Terenkripsi AES-256-GCM dan disimpan hanya di perangkat ini.</p><button class="btn lg" data-a="start">Create Your Vault</button><button class="bt2 lg" data-a="imp0">Unlock Existing Vault</button><small>Tanpa server, tanpa telemetri.</small></div></div>`;
+T.create=()=>`<div class="ctr fi"><div class="box"><h2>Buat master password</h2><p class="mu">Ini satu-satunya kunci vault Anda dan tidak dapat direset oleh siapa pun. Jika hilang bersama recovery key, data tidak dapat dipulihkan.</p>${pwf('mp','Master password (min. 12 karakter)','mp')}<div class="meter"><i id="mb"></i></div><small id="mt"></small>${pwf('mc','Ulangi master password','','create')}<p id="er" class="er"></p><button class="btn lg" data-a="create">Buat Vault</button><button class="lnk" data-a="back">Kembali</button></div></div>`;
+T.lock=()=>`<div class="ctr fi"><div class="box">${logo(56)}<h2>Vault terkunci</h2><p class="mu">${S.meta?.bio?'Buka dengan biometrik atau master password.':'Masukkan master password.'}</p>${S.meta?.bio?`<button class="bt2 lg" data-a="bio">${ic('fp',20)} Buka dengan biometrik</button>`:''}${pwf('up','Master password','','un')}<p id="er" class="er"></p><button class="btn lg" data-a="un">Buka Vault</button><button class="lnk" data-a="rec">Pakai recovery key</button></div></div>`;
+T.app=()=>`<div class="shell"><nav class="nav"><div class="brand">${logo(28)}</div>${[['dash','home','Beranda'],['gen','refresh','Generator'],['vault','vault','Vault'],['set','gear','Atur']].map(([k,i,l])=>`<button class="nb" data-a="go" data-v="${k}" data-n="${k}">${ic(i,20)}<span>${l}</span></button>`).join('')}<button class="nb lk" data-a="lock">${ic('lock',20)}<span>Kunci</span></button></nav><main id="main"></main></div>`;
+V.dash=()=>{const DU=dups(),w=S.items.filter(i=>estBits(i.pw)<50).length,d=S.items.filter(i=>DU.has(i.pw)).length,h=new Date().getHours();
+ return `<div class="wrap"><div><h1>${h<11?'Selamat pagi':h<15?'Selamat siang':h<19?'Selamat sore':'Selamat malam'}</h1><p class="mu">Vault terbuka. Semua data terenkripsi di perangkat ini.</p></div><div class="sr">${ic('search')}<input id="q0" placeholder="Cari layanan atau username" data-en="dq"><button class="hid" data-a="dq"></button></div><div class="stats"><div class="c"><b>${S.items.length}</b><span>Akun</span></div><div class="c"><b class="${w?'wn':''}">${w}</b><span>Lemah</span></div><div class="c"><b class="${d?'wn':''}">${d}</b><span>Duplikat</span></div></div><div class="row"><h2>Terbaru</h2><button class="btn" data-a="add">${ic('plus')} Tambah</button></div><div>${list([...S.items].sort((a,b)=>b.c-a.c).slice(0,5))}</div><button class="bt2" data-a="go" data-v="gen">${ic('refresh')} Buka generator</button></div>`};
+V.vault=()=>`<div class="wrap"><div class="row"><h1>Vault <small>${S.items.length} akun</small></h1><button class="btn" data-a="add">${ic('plus')} Tambah</button></div><div class="sr">${ic('search')}<input id="q1" value="${esc(S.q)}" placeholder="Cari layanan atau username" data-i="q"></div><div class="chips">${['',...CATS].map(c=>`<button class="chip ${S.cat===c?'on':''}" data-a="cat" data-v="${c}">${c||'Semua'}</button>`).join('')}</div><div id="lst">${list(flt())}</div></div>`;
+V.gen=()=>{const g=S.g;const tg=(k,l)=>`<label class="rw">${l}<input type="checkbox" data-i="g" data-k="${k}" ${g[k]?'checked':''}></label>`;
+ return `<div class="wrap"><h1>Generator</h1><div class="c"><div id="out" aria-live="polite"></div><div class="meter"><i id="gb"></i></div><small id="gt"></small></div><div class="rw2"><button class="btn" data-a="gg">${ic('refresh')} Generate</button><button class="bt2" data-a="gcp">${ic('copy')} Salin</button><button class="bt2" data-a="gsv">${ic('vault')} Simpan</button></div><div class="c">${g.pass?`<label class="rw">Jumlah kata: <b id="lv"></b><input type="range" min="4" max="12" value="${g.words}" data-i="g" data-k="words" style="width:55%"></label>`:`<label class="rw">Panjang: <b id="lv"></b><input type="range" min="8" max="128" value="${g.len}" data-i="g" data-k="len" style="width:55%"></label>`}${tg('pass','Mode passphrase')}${g.pass?'':`<div class="gc">${tg('l','Huruf kecil')}${tg('u','Huruf besar')}${tg('d','Angka')}${tg('s','Simbol')}</div>${tg('amb','Hindari karakter membingungkan (O 0 l 1)')}${tg('easy','Mudah diketik (simbol terbatas)')}`}</div><small>Entropi adalah estimasi berdasarkan konfigurasi, bukan jaminan keamanan.</small></div>`};
+V.set=()=>{const b=S.meta.bio;return `<div class="wrap"><h1>Pengaturan</h1><div class="c"><h3>Keamanan</h3><label class="rw">Kunci otomatis saat tidak aktif<select data-i="p" data-k="al">${[[0,'Mati'],[1,'1 menit'],[5,'5 menit'],[15,'15 menit'],[30,'30 menit']].map(([v,l])=>`<option value="${v}" ${P.al==v?'selected':''}>${l}</option>`).join('')}</select></label><label class="rw">Kunci 15 detik setelah tab di background<input type="checkbox" data-i="p" data-k="bg" ${P.bg?'checked':''}></label><div class="rw">Biometrik (WebAuthn)<button class="bt2" data-a="${b?'bx':'bo'}">${b?'Nonaktifkan':'Aktifkan'}</button></div><div class="rw">Master password<button class="bt2" data-a="cpw">Ubah</button></div></div><div class="c"><h3>Tampilan</h3><div class="rw">Tema<button class="bt2" data-a="th">${P.theme==='dark'?'Gelap':'Terang'}</button></div><div class="rw">Pasang sebagai aplikasi<button class="bt2" data-a="inst">Pasang</button></div></div><div class="c"><h3>Cadangan</h3><div class="rw">Ekspor terenkripsi<button class="bt2" data-a="ex">Ekspor</button></div><div class="rw">Impor cadangan<button class="bt2" data-a="imp0">Impor</button></div><div class="rw">Hapus semua data<button class="bt2" style="color:var(--dn)" data-a="wipe">Hapus</button></div></div><div class="c"><h3>Informasi</h3><p class="mu" id="stor">Memeriksa penyimpanan…</p><p class="mu" style="margin-top:8px">Data hanya ada di browser ini (IndexedDB). Kunci vault dibuat dari master password lewat PBKDF2-SHA256 dan tidak pernah disimpan. Clipboard dikosongkan otomatis setelah 30 detik. Aplikasi web statis tidak kebal terhadap malware, browser atau ekstensi yang terkompromi, atau layar yang dilihat orang lain saat vault terbuka. Tidak ada sistem yang 100% aman.</p></div><button class="btn lg" data-a="lock">${ic('lock')} Kunci Vault</button></div>`};
+/* ---------- Render ---------- */
+const app=$('#app');
+function R(){app.innerHTML=T[S.stage]();if(S.stage==='app')go(S.view);else setTimeout(()=>$('#up,#mp')?.focus(),60)}
+function go(v){S.view=v;document.querySelectorAll('.nb[data-n]').forEach(n=>n.classList.toggle('on',n.dataset.n===v));const m=$('#main');m.innerHTML=V[v]();m.firstElementChild.classList.add('pg');m.scrollTop=0;if(v==='gen')doGen();if(v==='set')stor()}
+function doGen(){const r=gen(S.g);S.gp=r.pw;const o=$('#out');if(!o)return;const st=Math.min(22,700/r.pw.length);o.innerHTML=[...r.pw].map((c,i)=>`<span class="ch ${/\d/.test(c)?'dg':/[a-z]/i.test(c)?'':'sy'}" style="animation-delay:${Math.round(i*st)}ms">${esc(c)}</span>`).join('');meter('g',r.bits);$('#lv').textContent=S.g.pass?S.g.words:S.g.len}
+async function stor(){let t=`${S.items.length} akun tersimpan terenkripsi.`;try{const e=await navigator.storage.estimate(),p=await navigator.storage.persisted();t+=` Terpakai ${((e.usage||0)/1024).toFixed(1)} KB. Penyimpanan persisten: ${p?'ya':'belum (browser dapat menghapus data jika ruang habis)'}.`}catch{}const e=$('#stor');if(e)e.textContent=t}
+function form(it={}){M.o(`<h2>${it.id?'Edit akun':'Tambah akun'}</h2><div class="fm"><input id="f_name" placeholder="Nama layanan" value="${esc(it.name)}" maxlength="100"><input id="f_user" placeholder="Username atau email" value="${esc(it.user)}" maxlength="200" autocomplete="off">${pwf('f_pw','Password','fp')}<div class="meter"><i id="fb"></i></div><small id="ft"></small><button class="bt2" data-a="fg">${ic('refresh')} Buat password acak</button><input id="f_url" placeholder="https://situs.com" value="${esc(it.url)}" maxlength="300"><select id="f_cat">${CATS.map(c=>`<option ${it.cat===c?'selected':''}>${c}</option>`).join('')}</select><textarea id="f_notes" rows="3" placeholder="Catatan" maxlength="2000">${esc(it.notes)}</textarea></div><p id="er2" class="er"></p><div class="rw2"><button class="bt2" data-a="x">Batal</button><button class="btn" data-a="sv" data-id="${it.id||''}">Simpan</button></div>`);if(it.pw){$('#f_pw').value=it.pw;meter('f',estBits(it.pw))}}
+const dl=(txt,name,type)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3)};
+const okB=j=>{try{return j&&j.app==='securevault'&&j.v===1&&j.meta&&['salt','rsalt'].every(k=>typeof j.meta[k]==='string'&&ub(j.meta[k]).length===16)&&['iter','riter'].every(k=>Number.isInteger(j.meta[k])&&j.meta[k]>=1e5&&j.meta[k]<=1e7)&&['wm','wr'].every(k=>j.meta[k]&&typeof j.meta[k].iv==='string'&&typeof j.meta[k].ct==='string')&&Array.isArray(j.items)&&j.items.length<1e5&&j.items.every(x=>x&&typeof x.id==='string'&&typeof x.iv==='string'&&typeof x.ct==='string'&&x.ct.length<1e6)}catch{return false}};
+/* ---------- Actions ---------- */
+const acts={
+ start:()=>{S.stage='create';R()},back:()=>{S.stage='welcome';R()},
+ eye:b=>{const i=b.previousElementSibling;i.type=i.type==='password'?'text':'password'},
+ x:()=>M.c(),xd:()=>{const r=RES;RES=null;D.c();r&&r(false)},
+ r0:()=>acts.xd(),r1:()=>{const r=RES;RES=null;D.c();r&&r(true)},
+ create:async b=>{const p=$('#mp').value;if(p.length<12||estBits(p)<60)return err('Gunakan minimal 12 karakter dengan campuran huruf besar, kecil, angka, atau simbol.');if(p!==$('#mc').value)return err('Konfirmasi tidak cocok.');b.disabled=1;b.textContent='Menurunkan kunci…';try{const rk=await create(p);M.o(`<h2>Simpan recovery key</h2><p class="mu">Kunci ini hanya ditampilkan sekali. Simpan offline, misalnya ditulis di kertas. Siapa pun yang memilikinya dan data vault Anda dapat membuka vault.</p><code class="rk">${rk}</code><div class="rw2"><button class="bt2" data-a="cprk">${ic('copy')} Salin</button><button class="bt2" data-a="dlrk">Unduh .txt</button></div><label class="rw"><span>Saya sudah menyimpan recovery key</span><input type="checkbox" data-a="rkc"></label><button class="btn lg" id="rkb" disabled data-a="rkd">Lanjut ke Vault</button>`,1)}catch{b.disabled=0;b.textContent='Buat Vault';err('Gagal membuat vault di browser ini.')}},
+ cprk:b=>copy($('.rk').textContent,b),dlrk:()=>dl('SecureVault recovery key\n'+$('.rk').textContent+'\n','securevault-recovery-key.txt','text/plain'),
+ rkc:b=>{$('#rkb').disabled=!b.checked},
+ rkd:()=>{M.c();S.authAt=Date.now();S.stage='app';S.view='dash';R()},
+ un:async b=>{const p=$('#up').value;if(!p)return;b.disabled=1;S.busy=1;try{const m=S.meta;S.dek=await unwrap(m.wm,await kdf(p,ub(m.salt),m.iter));await loadItems();S.authAt=Date.now();S.stage='app';S.view='dash';R()}catch{S.dek=null;b.disabled=0;err('Master password salah atau data rusak.')}finally{S.busy=0}},
+ bio:async()=>{S.busy=1;try{const b=S.meta.bio;S.dek=await unwrap(b.w,await prf(ub(b.id),ub(b.salt)));await loadItems();S.authAt=Date.now();S.stage='app';S.view='dash';R()}catch{S.dek=null;err('Biometrik gagal. Gunakan master password.')}finally{S.busy=0}},
+ rec:()=>M.o(`<h2>Pulihkan dengan recovery key</h2><p class="mu">Masukkan recovery key lalu tetapkan master password baru.</p><div class="fm"><input id="rk" placeholder="XXXX-XXXX-…" autocomplete="off" spellcheck="false">${pwf('rp1','Master password baru','mp2')}${pwf('rp2','Ulangi master password baru')}</div><p id="er2" class="er"></p><div class="rw2"><button class="bt2" data-a="x">Batal</button><button class="btn" data-a="rs">Pulihkan</button></div>`),
+ rs:async b=>{const k=$('#rk').value,p=$('#rp1').value;if(p.length<12||estBits(p)<60)return err('Master password baru terlalu lemah.','er2');if(p!==$('#rp2').value)return err('Konfirmasi tidak cocok.','er2');b.disabled=1;try{const m=S.meta;S.dek=await unwrap(m.wr,await kdf(nk(k),ub(m.rsalt),m.riter));const salt=rnd(16),it=await calib(),nm={...m,iter:it,salt:b64(salt),wm:await wrap(S.dek,await kdf(p,salt,it))};await mset('meta',nm);S.meta=nm;await loadItems();M.c();S.authAt=Date.now();S.stage='app';S.view='dash';R()}catch{S.dek=null;b.disabled=0;err('Recovery key salah atau data rusak.','er2')}},
+ ra:async b=>{const p=$('#rp').value;if(!p)return;b.disabled=1;try{const m=S.meta;await unwrap(m.wm,await kdf(p,ub(m.salt),m.iter));S.authAt=Date.now();const r=RES;RES=null;D.c();r&&r(true)}catch{b.disabled=0;err('Master password salah.','er3')}},
+ go:b=>go(b.dataset.v),lock:()=>lock(),
+ dq:()=>{S.q=$('#q0').value;go('vault')},cat:b=>{S.cat=b.dataset.v;go('vault')},
+ gg:()=>doGen(),gcp:b=>copy(S.gp,b),gsv:()=>form({pw:S.gp}),
+ add:()=>form(),fg:()=>{const r=gen(S.g);$('#f_pw').value=r.pw;meter('f',r.bits)},
+ sv:async b=>{const n=$('#f_name').value.trim(),pw=$('#f_pw').value,url=$('#f_url').value.trim();if(!n||!pw)return err('Nama layanan dan password wajib diisi.','er2');if(url){try{if(!/^https?:$/.test(new URL(url).protocol))throw 0}catch{return err('URL harus diawali http:// atau https://','er2')}}
+  const old=find(b.dataset.id),now=Date.now(),o={id:old?.id||crypto.randomUUID(),name:n,user:$('#f_user').value.trim(),pw,url,cat:$('#f_cat').value,notes:$('#f_notes').value,c:old?.c||now,u:now};
+  try{await iput(await seal(o))}catch{return err('Gagal menyimpan.','er2')}S.items=S.items.filter(i=>i.id!==o.id).concat(o);M.c();toast('Tersimpan');go(S.view)},
+ det:b=>{const i=find(b.dataset.id),id=i.id,f=(l,v,k)=>`<div class="f"><small>${l}</small><span style="grid-column:1"><code>${v}</code></span>${k?`<button class="ib" data-a="cp" data-f="${k}" data-id="${id}" aria-label="Salin ${l}">${ic('copy')}</button>`:''}</div>`;
+  let u='';try{if(i.url&&/^https?:$/.test(new URL(i.url).protocol))u=`<a href="${esc(i.url)}" target="_blank" rel="noopener noreferrer" style="color:var(--ac)">${esc(i.url)}</a>`}catch{}
+  M.o(`<h2>${esc(i.name)}</h2><em class="tg" style="justify-self:start">${esc(i.cat)}</em>${f('Username',esc(i.user)||'-','user')}<div class="f"><small>Password</small><code id="dp" style="grid-column:1">••••••••••••</code><button class="bt2" data-a="show" data-id="${id}">Tampilkan</button><button class="ib" data-a="cp" data-f="pw" data-id="${id}" aria-label="Salin password">${ic('copy')}</button></div>${u?`<div class="f"><small>Situs</small><span style="grid-column:1">${u}</span></div>`:''}${i.notes?`<div class="f"><small>Catatan</small><pre style="grid-column:1">${esc(i.notes)}</pre></div>`:''}<small>Dibuat ${new Date(i.c).toLocaleString('id-ID')} · Diperbarui ${new Date(i.u).toLocaleString('id-ID')}</small><div class="rw2"><button class="bt2" data-a="ed" data-id="${id}">Edit</button><button class="bt2" style="color:var(--dn)" data-a="del" data-id="${id}">Hapus</button></div>`)},
+ show:async b=>{const el=$('#dp');if(el.dataset.s){el.textContent='••••••••••••';delete el.dataset.s;b.textContent='Tampilkan';return}if(!await need())return;el.textContent=find(b.dataset.id).pw;el.dataset.s=1;b.textContent='Sembunyikan'},
+ cp:async b=>{if(b.dataset.f==='pw'&&!await need())return;copy(find(b.dataset.id)[b.dataset.f],b)},
+ ed:async b=>{if(!await need())return;form(find(b.dataset.id))},
+ del:async b=>{if(!await ask('Hapus akun ini?','Tindakan ini tidak dapat dibatalkan.'))return;await idel(b.dataset.id);S.items=S.items.filter(i=>i.id!==b.dataset.id);M.c();toast('Dihapus');go(S.view)},
+ inst:async()=>{if(DP){DP.prompt();await DP.userChoice;DP=null;return}const ios=/iphone|ipad/i.test(navigator.userAgent);M.o(`<h2>Pasang SecureVault</h2><p class="mu">${ios?'Di Safari: ketuk tombol Bagikan, lalu pilih Tambah ke Layar Utama.':'Gunakan menu browser, lalu pilih Install app atau Pasang aplikasi.'} Halaman harus dibuka lewat HTTPS atau localhost, bukan file://, agar browser menawarkan instalasi.</p><button class="btn" data-a="x">Mengerti</button>`)},
+ th:()=>{P.theme=P.theme==='dark'?'light':'dark';sp();document.documentElement.dataset.theme=P.theme;go('set')},
+ bo:async()=>{S.busy=1;try{await bioEnable();toast('Biometrik aktif');go('set')}catch{delete S.meta.bio;toast('Perangkat atau browser ini tidak mendukung WebAuthn PRF. Gunakan master password.')}finally{S.busy=0}},
+ bx:async()=>{delete S.meta.bio;await mset('meta',S.meta);go('set')},
+
+ ex:async()=>{const{bio,...m}=S.meta,t=JSON.stringify({app:'securevault',v:1,meta:m,items:await iall()},null,1);M.o(`<h2>Cadangan terenkripsi</h2><p class="mu">Berisi ciphertext saja. Membukanya memerlukan master password atau recovery key Anda.</p><textarea readonly rows="6" id="bk">${esc(t)}</textarea><div class="rw2"><button class="bt2" data-a="cpbk">${ic('copy')} Salin</button><button class="btn" data-a="dlbk">Unduh .json</button></div>`)},
+ cpbk:b=>copy($('#bk').value,b),dlbk:()=>dl($('#bk').value,'securevault-backup.json','application/json'),
+ imp0:()=>{S.busy=1;setTimeout(()=>S.busy=0,6e4);$('#imp').click()},
+ cpw:()=>M.o(`<h2>Ubah master password</h2><div class="fm">${pwf('c0','Master password saat ini')}${pwf('c1','Master password baru','mp2')}${pwf('c2','Ulangi master password baru')}</div><p id="er2" class="er"></p><div class="rw2"><button class="bt2" data-a="x">Batal</button><button class="btn" data-a="cps">Simpan</button></div>`),
+ cps:async b=>{const p=$('#c1').value,m=S.meta;if(p.length<12||estBits(p)<60)return err('Master password baru terlalu lemah.','er2');if(p!==$('#c2').value)return err('Konfirmasi tidak cocok.','er2');b.disabled=1;try{await unwrap(m.wm,await kdf($('#c0').value,ub(m.salt),m.iter))}catch{b.disabled=0;return err('Master password saat ini salah.','er2')}const it=await calib(),salt=rnd(16),nm={...m,iter:it,salt:b64(salt),wm:await wrap(S.dek,await kdf(p,salt,it))};await mset('meta',nm);S.meta=nm;S.authAt=Date.now();M.c();toast('Master password diubah')},
+ wipe:async()=>{if(!await ask('Hapus semua data?','Seluruh vault di perangkat ini akan dihapus permanen. Pastikan Anda punya cadangan.','Hapus semua'))return;await wipeDB();S.meta=null;S.dek=null;S.items=[];M.c();S.stage='welcome';R()}
+};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(t){const f=acts[t.dataset.a];f&&f(t,e)}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.en){e.preventDefault();const b=document.querySelector(`[data-a="${e.target.dataset.en}"]`);b&&b.click()}});
+document.addEventListener('input',e=>{const t=e.target,i=t.dataset.i;if(!i)return;
+ if(i==='q'){S.q=t.value;$('#lst').innerHTML=list(flt())}
+ else if(i==='mp')meter('m',estBits(t.value));
+ else if(i==='fp')meter('f',estBits(t.value));
+ else if(i==='g'){S.g[t.dataset.k]=t.type==='checkbox'?+t.checked:+t.value;t.dataset.k==='pass'?go('gen'):doGen()}
+ else if(i==='p'){P[t.dataset.k]=t.type==='checkbox'?+t.checked:+t.value;sp()}});
+$('#imp').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';S.busy=0;if(!f)return;try{if(f.size>2e7)throw 0;const j=JSON.parse(await f.text());if(!okB(j))throw 0;if(S.meta&&!await ask('Timpa vault saat ini?','Vault di perangkat ini diganti oleh cadangan. Anda memerlukan master password milik cadangan tersebut.','Impor'))return;delete j.meta.bio;await wipeDB();await mset('meta',j.meta);for(const x of j.items)await iput({id:x.id,iv:x.iv,ct:x.ct});S.meta=j.meta;S.dek=null;S.items=[];for(const m of[$('#m1'),$('#m2')]){m.innerHTML='';m.className='ov'}S.stage='lock';R();toast('Cadangan diimpor. Buka vault dengan master password-nya.')}catch{toast('File cadangan tidak valid')}});
+/* ---------- PWA ---------- */
+let DP;addEventListener('beforeinstallprompt',e=>{e.preventDefault();DP=e});addEventListener('appinstalled',()=>toast('SecureVault terpasang'));
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
+/* ---------- Auto-lock ---------- */
+let last=Date.now(),ht;
+['pointerdown','keydown','touchstart'].forEach(n=>addEventListener(n,()=>last=Date.now(),{passive:true}));
+setInterval(()=>{if(S.dek&&P.al&&Date.now()-last>P.al*6e4)lock()},5000);
+document.addEventListener('visibilitychange',()=>{clearTimeout(ht);if(document.hidden&&S.dek&&P.bg&&!S.busy)ht=setTimeout(lock,15000)});
+(async()=>{try{S.meta=await mget('meta')}catch{}S.stage=S.meta?'lock':'welcome';R()})();
+</script></body></html>
